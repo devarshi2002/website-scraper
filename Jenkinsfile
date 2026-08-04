@@ -1,10 +1,15 @@
 pipeline {
     agent any
 
-    stages {
+    tools {
+        nodejs 'Node20'
+    }
 
+    stages {
         stage('Install Dependencies') {
             steps {
+                sh 'node -v'
+                sh 'npm -v'
                 sh 'npm install --legacy-peer-deps'
             }
         }
@@ -18,12 +23,6 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t website-scraper:latest .'
-            }
-        }
-
-        stage('List Images') {
-            steps {
-                sh 'docker images'
             }
         }
     }
