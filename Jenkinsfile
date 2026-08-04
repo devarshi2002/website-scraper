@@ -3,16 +3,15 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
+        stage('Install Dependencies') {
             steps {
-                echo 'Checking out source code'
+                sh 'npm install --legacy-peer-deps'
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Run Application') {
             steps {
-                sh 'npm run build'
-                sh 'npm install --legacy-peer-deps'
+                sh 'node index.js'
             }
         }
 
