@@ -11,8 +11,8 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'npm run build'
-                bat 'npm install --legacy-peer-deps'
+                sh 'npm run build'
+                sh 'npm install --legacy-peer-deps'
             }
         }
 
